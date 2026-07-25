@@ -1,0 +1,84 @@
+from math import *
+
+def numinput():
+    while True:
+        try:
+            n = float(input('Введите коэффициент: '))
+            return n
+        except ValueError:
+            print("Необходимо ввести число")
+
+
+def check_variants(a, b, c):
+    if a == 0:
+        if b == 0:
+            if c == 0:
+                return 'inf'
+            else:
+                return 'no roots'
+
+        else:
+            return -c / b
+    else:
+        return 'quadratic'
+
+
+def discriminant(a, b, c):
+    D = pow(b, 2) - 4 * a * c
+    return D
+
+
+def TwoTrueRoots(a, b, c):
+    D = discriminant(a, b, c)
+    x1 = (-b + sqrt(D)) / (2 * a)
+    x2 = (-b - sqrt(D)) / (2 * a)
+    return x1, x2
+
+
+def OneTrueRoot(a, b):
+    x1 = -b / (2 * a)
+    return x1
+
+
+def ImaginaryRoots(a, b, c):
+    D = discriminant(a, b, c)
+    real = -b / (2 * a)
+    imag = sqrt(abs(D)) / (2 * a)
+    return complex(real, imag), complex(real, -imag)
+
+
+def solvation(a, b, c):
+
+    D = discriminant(a, b, c)
+    if check=='inf' or check=='no roots':
+        return 'None'
+    elif type(check) == float:
+        return check
+    elif D > 0:
+        return TwoTrueRoots(a, b, c)
+    elif D == 0:
+        return OneTrueRoot(a, b)
+    else:
+        return ImaginaryRoots(a, b, c)
+
+
+def output():
+    if check=='inf':
+        print('Бесконечное количество решений')
+    elif check==float:
+        print('Корни уравнения:', check)
+    elif check=='no roots':
+        print('Нет корней')
+    else :
+        print('Корни уравнения:', roots)
+
+
+# Основная программа
+
+a = numinput()
+b = numinput()
+c = numinput()
+check = check_variants(a,b,c)
+
+roots=solvation(a, b, c)
+output()
